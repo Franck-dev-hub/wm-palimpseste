@@ -2,5 +2,12 @@ allowBuilds:
   esbuild: true
 
 overrides:
+  parse5: 8.1.1
   shell-quote: 1.12.0
   '@devicefarmer/adbkit': '-'
+
+# domutils reaches only web-ext lint, run on our own build, and cheerio breaks on the patched major
+auditConfig:
+  ignoreGhsas:
+    - GHSA-42h4-gpjh-8xhf
+    - GHSA-67qx-9g9r-35qr
